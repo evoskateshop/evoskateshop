@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   EVOLUTION OS — Design System
+   Skate shop alienígena. Santos, Earth. Since 1999.
+   ============================================ */
+
+:root {
+  /* Core Colors */
+  --evo-black: #0a0a0a;
+  --evo-dark: #141414;
+  --evo-gray-900: #1a1a1a;
+  --evo-gray-800: #262626;
+  --evo-gray-700: #333333;
+  --evo-gray-600: #525252;
+  --evo-gray-400: #a3a3a3;
+  --evo-gray-300: #d4d4d4;
+  --evo-white: #fafafa;
+
+  /* Accent Colors */
+  --evo-green: #39ff14;
+  --evo-green-dim: #2bcc10;
+  --evo-green-glow: rgba(57, 255, 20, 0.15);
+  --evo-red: #c0392b;
+  --evo-red-dim: #922b21;
+  --evo-yellow: #d4a017;
+  --evo-yellow-dim: #b8860b;
+
+  /* Semantic */
+  --background: var(--evo-black);
+  --foreground: var(--evo-white);
+  --card: var(--evo-dark);
+  --card-foreground: var(--evo-white);
+  --primary: var(--evo-green);
+  --primary-foreground: var(--evo-black);
+  --secondary: var(--evo-gray-800);
+  --secondary-foreground: var(--evo-gray-300);
+  --muted: var(--evo-gray-900);
+  --muted-foreground: var(--evo-gray-400);
+  --accent: var(--evo-green-dim);
+  --accent-foreground: var(--evo-black);
+  --destructive: var(--evo-red);
+  --destructive-foreground: var(--evo-white);
+  --border: var(--evo-gray-800);
+  --input: var(--evo-gray-800);
+  --ring: var(--evo-green);
+
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+  --font-display: var(--font-orbitron), var(--font-inter), sans-serif;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   VHS / Glitch Effects (lightweight)
+   ============================================ */
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+  75% { opacity: 0.96; }
+}
+
+@keyframes glitch-shift {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, 2px); }
+  80% { transform: translate(1px, -2px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px var(--evo-green-glow), 0 0 20px var(--evo-green-glow); }
+  50% { box-shadow: 0 0 10px var(--evo-green-glow), 0 0 40px var(--evo-green-glow); }
+}
+
+@keyframes noise {
+  0%, 100% { background-position: 0 0; }
+  10% { background-position: -5% -10%; }
+  20% { background-position: -15% 5%; }
+  30% { background-position: 7% -25%; }
+  40% { background-position: 20% 25%; }
+  50% { background-position: -25% 10%; }
+  60% { background-position: 15% 5%; }
+  70% { background-position: 0% 15%; }
+  80% { background-position: 25% 35%; }
+  90% { background-position: -10% 10%; }
+}
+
+.vhs-scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.glow-green {
+  text-shadow: 0 0 10px var(--evo-green-glow), 0 0 40px var(--evo-green-glow);
+}
+
+.glow-border {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ============================================
+   Product Card hover effects
+   ============================================ */
+
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(57, 255, 20, 0.08);
+}
+
+/* ============================================
+   Badge variants
+   ============================================ */
+
+.badge-active { background: var(--evo-green); color: var(--evo-black); }
+.badge-ultimas { background: var(--evo-yellow); color: var(--evo-black); }
+.badge-vitrine { background: var(--evo-gray-700); color: var(--evo-gray-300); }
+.badge-acervo { background: var(--evo-gray-800); color: var(--evo-gray-400); }
+.badge-originals { background: var(--evo-green-dim); color: var(--evo-black); }
+.badge-esgotado { background: var(--evo-red-dim); color: var(--evo-white); }
+.badge-promo { background: var(--evo-red); color: var(--evo-white); }
+
+/* ============================================
+   Scrollbar (dark theme)
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--evo-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--evo-gray-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--evo-gray-600);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+
+::selection {
+  background: var(--evo-green);
+  color: var(--evo-black);
+}
