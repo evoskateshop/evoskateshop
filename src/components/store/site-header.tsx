@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ShoppingBag, Search, MessageSquare, Menu, X } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
@@ -12,17 +12,10 @@ interface SiteHeaderProps {
   topBarText?: string;
 }
 
-export function SiteHeader({
-  storePhone = "5513996721133",
-  topBarText = "Últimas unidades antes do recolhimento da nave! 🛸",
-}: SiteHeaderProps) {
+function SearchInput({ isMobile, onCloseMenu }: { isMobile?: boolean; onCloseMenu?: () => void }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const cart = useCart();
-  
   const [searchQuery, setSearchQuery] = useState(searchParams.get("search") || "");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cartDrawerOpen, setCartDrawerOpen] = useState(false); // Controlled via Zustand later or simple toggle
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,8 +24,49 @@ export function SiteHeader({
     } else {
       router.push("/catalogo");
     }
+    if (onCloseMenu) onCloseMenu();
   };
 
+  if (isMobile) {
+    return (
+      <form onSubmit={handleSearch} className="relative mb-4">
+        <input
+          type="text"
+          placeholder="Buscar na nave..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="h-10 w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1 text-sm font-mono text-white outline-none focus:border-green-500"
+        />
+        <button type="submit" className="absolute right-3 top-3 text-zinc-600 hover:text-green-400">
+          <Search className="h-4 w-4" />
+        </button>
+      </form>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSearch} className="relative hidden lg:block">
+      <input
+        type="text"
+        placeholder="Buscar na nave..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="h-9 w-48 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-mono text-white placeholder-zinc-600 outline-none transition-all focus:w-64 focus:border-green-500"
+      />
+      <button type="submit" className="absolute right-3 top-2.5 text-zinc-600 hover:text-green-400">
+        <Search className="h-4 w-4" />
+      </button>
+    </form>
+  );
+}
+
+export function SiteHeader({
+  storePhone = "5513996721133",
+  topBarText = "Últimas unidades antes do recolhimento da nave! 🛸",
+}: SiteHeaderProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const cart = useCart();
+  
   const totalItemsCount = cart.totalItems();
 
   const navLinks = [
@@ -85,19 +119,10 @@ export function SiteHeader({
 
         {/* Search, Cart & WhatsApp */}
         <div className="flex items-center gap-4">
-          {/* Search form desktop */}
-          <form onSubmit={handleSearch} className="relative hidden lg:block">
-            <input
-              type="text"
-              placeholder="Buscar na nave..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-9 w-48 rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1 text-xs font-mono text-white placeholder-zinc-600 outline-none transition-all focus:w-64 focus:border-green-500"
-            />
-            <button type="submit" className="absolute right-3 top-2.5 text-zinc-600 hover:text-green-400">
-              <Search className="h-4 w-4" />
-            </button>
-          </form>
+          {/* Search form desktop wrapped in Suspense */}
+          <Suspense fallback={<div className="h-9 w-48 bg-zinc-950 border border-zinc-800 rounded-md animate-pulse hidden lg:block"></div>}>
+            <SearchInput />
+          </Suspense>
 
           {/* WhatsApp CTA */}
           <a
@@ -129,19 +154,10 @@ export function SiteHeader({
       {/* Mobile Menu Panel */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-zinc-900 bg-black/95 py-4 px-6 animate-fade-in">
-          {/* Mobile search bar */}
-          <form onSubmit={handleSearch} className="relative mb-4">
-            <input
-              type="text"
-              placeholder="Buscar na nave..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-1 text-sm font-mono text-white outline-none focus:border-green-500"
-            />
-            <button type="submit" className="absolute right-3 top-3 text-zinc-600 hover:text-green-400">
-              <Search className="h-4 w-4" />
-            </button>
-          </form>
+          {/* Mobile search bar wrapped in Suspense */}
+          <Suspense fallback={<div className="h-10 w-full bg-zinc-950 border border-zinc-800 rounded-md animate-pulse mb-4"></div>}>
+            <SearchInput isMobile onCloseMenu={() => setMobileMenuOpen(false)} />
+          </Suspense>
 
           <nav className="flex flex-col gap-4 font-mono text-base">
             {navLinks.map((link) => (
