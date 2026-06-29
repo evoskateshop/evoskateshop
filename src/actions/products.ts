@@ -6,16 +6,16 @@ import { revalidatePath } from "next/cache";
 
 // Mock data fallback for local previews when real Supabase is not connected
 const MOCK_CATEGORIES = [
-  { id: "cat-1", name: "Shapes / Decks", slug: "decks", active: true, display_order: 1, created_at: "", updated_at: "" },
-  { id: "cat-2", name: "Rodas", slug: "rodas", active: true, display_order: 2, created_at: "", updated_at: "" },
-  { id: "cat-3", name: "Vestuário / Apparel", slug: "apparel", active: true, display_order: 3, created_at: "", updated_at: "" },
-  { id: "cat-4", name: "Rolamentos", slug: "rolamentos", active: true, display_order: 4, created_at: "", updated_at: "" },
+  { id: "cat-1", name: "Shapes / Decks", slug: "decks", active: true, display_order: 1 },
+  { id: "cat-2", name: "Rodas", slug: "rodas", active: true, display_order: 2 },
+  { id: "cat-3", name: "Vestuário / Apparel", slug: "apparel", active: true, display_order: 3 },
+  { id: "cat-4", name: "Rolamentos", slug: "rolamentos", active: true, display_order: 4 },
 ];
 
 const MOCK_BRANDS = [
-  { id: "brand-1", name: "Evolution Originals", slug: "evolution", active: true, logo_url: null, created_at: "", updated_at: "" },
-  { id: "brand-2", name: "Bones Bearings", slug: "bones", active: true, logo_url: null, created_at: "", updated_at: "" },
-  { id: "brand-3", name: "Santa Cruz", slug: "santa-cruz", active: true, logo_url: null, created_at: "", updated_at: "" },
+  { id: "brand-1", name: "Evolution Originals", slug: "evolution", active: true, logo_url: null },
+  { id: "brand-2", name: "Bones Bearings", slug: "bones", active: true, logo_url: null },
+  { id: "brand-3", name: "Santa Cruz", slug: "santa-cruz", active: true, logo_url: null },
 ];
 
 const MOCK_PRODUCTS: Product[] = [
@@ -42,11 +42,11 @@ const MOCK_PRODUCTS: Product[] = [
     category: MOCK_CATEGORIES[0],
     brand: MOCK_BRANDS[0],
     images: [
-      { id: "img-1-1", product_id: "prod-1", image_url: "https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=600", display_order: 0, is_cover: true, created_at: "" }
+      { id: "img-1-1", product_id: "prod-1", image_url: "https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=600", display_order: 0, is_cover: true, alt_text: null }
     ],
     variants: [
-      { id: "var-1-1", product_id: "prod-1", size: "8.25", color: "Natural", sku: "EVO-DK-825", stock_total: 5, created_at: "", updated_at: "" },
-      { id: "var-1-2", product_id: "prod-1", size: "8.00", color: "Preto", sku: "EVO-DK-800", stock_total: 2, created_at: "", updated_at: "" }
+      { id: "var-1-1", product_id: "prod-1", size: "8.25", color: "Natural", sku: "EVO-DK-825", stock_total: 5, stock_reserved: 0, active: true },
+      { id: "var-1-2", product_id: "prod-1", size: "8.00", color: "Preto", sku: "EVO-DK-800", stock_total: 2, stock_reserved: 0, active: true }
     ]
   },
   {
@@ -72,10 +72,10 @@ const MOCK_PRODUCTS: Product[] = [
     category: MOCK_CATEGORIES[1],
     brand: MOCK_BRANDS[0],
     images: [
-      { id: "img-2-1", product_id: "prod-2", image_url: "https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?q=80&w=600", display_order: 0, is_cover: true, created_at: "" }
+      { id: "img-2-1", product_id: "prod-2", image_url: "https://images.unsplash.com/photo-1564982752979-3f7bc974d29a?q=80&w=600", display_order: 0, is_cover: true, alt_text: null }
     ],
     variants: [
-      { id: "var-2-1", product_id: "prod-2", size: "53mm", color: "Branco", sku: "EVO-WH-53", stock_total: 12, created_at: "", updated_at: "" }
+      { id: "var-2-1", product_id: "prod-2", size: "53mm", color: "Branco", sku: "EVO-WH-53", stock_total: 12, stock_reserved: 0, active: true }
     ]
   },
   {
@@ -101,11 +101,11 @@ const MOCK_PRODUCTS: Product[] = [
     category: MOCK_CATEGORIES[2],
     brand: MOCK_BRANDS[0],
     images: [
-      { id: "img-3-1", product_id: "prod-3", image_url: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600", display_order: 0, is_cover: true, created_at: "" }
+      { id: "img-3-1", product_id: "prod-3", image_url: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600", display_order: 0, is_cover: true, alt_text: null }
     ],
     variants: [
-      { id: "var-3-1", product_id: "prod-3", size: "G", color: "Preto", sku: "EVO-HD-BLK-G", stock_total: 4, created_at: "", updated_at: "" },
-      { id: "var-3-2", product_id: "prod-3", size: "M", color: "Preto", sku: "EVO-HD-BLK-M", stock_total: 0, created_at: "", updated_at: "" }
+      { id: "var-3-1", product_id: "prod-3", size: "G", color: "Preto", sku: "EVO-HD-BLK-G", stock_total: 4, stock_reserved: 0, active: true },
+      { id: "var-3-2", product_id: "prod-3", size: "M", color: "Preto", sku: "EVO-HD-BLK-M", stock_total: 0, stock_reserved: 0, active: true }
     ]
   },
   {
@@ -131,10 +131,10 @@ const MOCK_PRODUCTS: Product[] = [
     category: MOCK_CATEGORIES[3],
     brand: MOCK_BRANDS[1],
     images: [
-      { id: "img-4-1", product_id: "prod-4", image_url: "https://images.unsplash.com/photo-1531565637446-32307b194362?q=80&w=600", display_order: 0, is_cover: true, created_at: "" }
+      { id: "img-4-1", product_id: "prod-4", image_url: "https://images.unsplash.com/photo-1531565637446-32307b194362?q=80&w=600", display_order: 0, is_cover: true, alt_text: null }
     ],
     variants: [
-      { id: "var-4-1", product_id: "prod-4", size: "Padrão", color: "Vermelho", sku: "BONES-REDS", stock_total: 15, created_at: "", updated_at: "" }
+      { id: "var-4-1", product_id: "prod-4", size: "Padrão", color: "Vermelho", sku: "BONES-REDS", stock_total: 15, stock_reserved: 0, active: true }
     ]
   }
 ];
